@@ -140,6 +140,6 @@ The app itself uses **no AI at runtime**: every decision comes from documented, 
 ## Links to add on Devpost
 
 - **GitHub repository:** https://github.com/hihoviv/cortex
-- **Prototype link:** *(optional; add if you deploy, see DEPLOYMENT.md)*
+- **Prototype link:** https://hihoviv.github.io/cortex/
 - **Demo video:** *(optional; screen recording with captions, see DEMO_SCRIPT.md)*
 - **Image gallery:** screenshots in `docs/screenshots/`

@@ -14,6 +14,8 @@ Practice tools usually report *that* an answer is wrong, not *why*. A student fa
 
 **Who it's for:** middle- and high-school students. The demo covers Algebra Foundations and Geometry. A small World History module shows that the engine isn't tied to math.
 
+**▶ Try it in your browser: [https://hihoviv.github.io/cortex/](https://hihoviv.github.io/cortex/)** (no install or account; click *Skip — explore the demo*, then *Guided demo*).
+
 ## Quick start
 
 Requires Node 18+ (developed on Node 24).
@@ -66,7 +68,7 @@ Content: 3 subjects (Geometry, Algebra Foundations, and a small Modern World His
 
 ## Deploying (static hosting)
 
-The build is a static site (relative paths, hash routing) that works on any free static host: Netlify, Vercel or GitHub Pages. No environment variables or secrets are used. **Nothing has been deployed.** Step-by-step instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
+The build is a static site (relative paths, hash routing) that works on any free static host: Netlify, Vercel or GitHub Pages. No environment variables or secrets are used. It is live on GitHub Pages at https://hihoviv.github.io/cortex/ and redeploys automatically on every push to `main` (`.github/workflows/deploy.yml` runs the tests, builds and publishes). Other hosts: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Documentation
 

@@ -1,6 +1,6 @@
 # Deploying a Prototype Link (optional)
 
-ConstructEd suggests a publicly accessible prototype link "if possible". CORTEX is a static site: no server, database, environment variables or API keys. Any free static host works. **Nothing has been deployed yet. These steps are for you to run when you decide to.**
+ConstructEd suggests a publicly accessible prototype link "if possible". CORTEX is a static site: no server, database, environment variables or API keys. Any free static host works. **Live now:** https://hihoviv.github.io/cortex/, via Option C below (GitHub Pages). Every push to `main` re-runs the tests and redeploys. Options A and B are alternatives.
 
 Build locally first, to confirm it works:
 
@@ -28,7 +28,7 @@ The build uses relative paths and hash URLs (`#/map`), so it works from any fold
 ## Option C: GitHub Pages
 
 1. Push the repository to GitHub.
-2. Add `.github/workflows/deploy.yml` with the standard Vite Pages workflow: checkout → `actions/setup-node` (Node 20+) → `npm ci` → `npm run build` → `actions/upload-pages-artifact` with `path: dist` → `actions/deploy-pages`.
+2. The workflow is already in this repo at `.github/workflows/deploy.yml`: checkout → `actions/setup-node` (Node 20+) → `npm ci` → `npm run build` → `actions/upload-pages-artifact` with `path: dist` → `actions/deploy-pages`.
 3. In the repository's **Settings → Pages**, set *Source* to **GitHub Actions**.
 4. The site appears at `https://<your-username>.github.io/<repo-name>/`. No `base` change is needed, because the build already uses relative paths.
 

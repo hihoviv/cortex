@@ -24,7 +24,7 @@
   - [ ] Check which email your commits will show publicly: `git log --format='%an <%ae>' | sort -u`. To keep your personal email private, turn on *Settings → Emails → Keep my email address private* on GitHub, and set `git config user.email` to the `@users.noreply.github.com` address it gives you **before** pushing. Already-made commits keep their old email unless rewritten.
   - [ ] `git remote add origin <url>` → `git push -u origin main`.
   - [ ] Confirm the license (MIT is included as a default; change `LICENSE` if you prefer another).
-- [ ] **Prototype link** (optional): see `DEPLOYMENT.md`. Test it in a private window before submitting.
+- [x] **Prototype link:** https://hihoviv.github.io/cortex/ (GitHub Pages; tested). Paste it into Devpost's "Try it out" field.
 - [ ] **Demo video** (optional, any length): see `DEMO_SCRIPT.md`. Screen recording with captions; no face needed. Upload as *unlisted* or public on YouTube and paste the link.
 
 ## Final check before pressing Submit
