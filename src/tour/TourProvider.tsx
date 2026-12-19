@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { navigate, type RouteId } from '../lib/router';
 import { useCortex } from '../store/CortexProvider';
+import type { MisconceptionFinding } from '../types';
 
 interface Step {
   route: RouteId;
@@ -10,6 +11,8 @@ interface Step {
   title: string;
   body: string;
   cue: string;
+  /** Optional text for when the expected earlier step hasn't happened yet. */
+  fallback?: { when: (findings: MisconceptionFinding[]) => boolean; body: string; cue: string };
 }
 
 export const TOUR_STEPS: Step[] = [
@@ -26,6 +29,11 @@ export const TOUR_STEPS: Step[] = [
     title: 'A specific misconception, with evidence',
     body: 'Maya’s earlier additive-reasoning answer looked like a one-off slip. The diagnostic showed the same pattern on different items, so it is now marked as recurring, with every supporting answer listed.',
     cue: 'Scroll the evidence, then try the targeted activity.',
+    fallback: {
+      when: (findings) => findings.find((f) => f.misconceptionId === 'mc-additive-proportion')?.status !== 'recurring',
+      body: 'Right now this is still marked as a possible one-off slip: Maya’s earlier additive-reasoning answer has not repeated yet. The diagnostic in step 1 is what shows the same pattern on different questions.',
+      cue: 'Go back to step 1 and press “Auto-play Maya’s answers” to watch it become recurring.',
+    },
   },
   {
     route: 'map',
@@ -127,8 +135,10 @@ export function useTour(): TourCtx {
 
 function TourPanel() {
   const { active, step, go, exit } = useTour();
+  const { derived } = useCortex();
   const [min, setMin] = useState(false);
-  const s = TOUR_STEPS[step];
+  const base = TOUR_STEPS[step];
+  const s = base?.fallback?.when(derived.findings) ? { ...base, body: base.fallback.body, cue: base.fallback.cue } : base;
   useEffect(() => {
     document.documentElement.classList.toggle('tour-min', min);
   }, [min]);

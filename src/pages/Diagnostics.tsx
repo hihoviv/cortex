@@ -27,12 +27,19 @@ export function Diagnostics() {
   const route = useRoute();
   const presetParam = route.params.get('preset');
   const viewParam = route.params.get('view');
-  const [phase, setPhase] = useState<Phase>({ kind: 'home' });
+  const autoStart = route.params.get('autoplay') === '1' && ws.kind === 'demo';
+  const tourPreset = autoStart ? DIAGNOSTIC_PRESETS.find((p) => p.id === presetParam) : undefined;
+  // The guided demo links here with ?preset=…&autoplay=1: open that check straight away.
+  const [phase, setPhase] = useState<Phase>(() => (tourPreset ? { kind: 'run', preset: tourPreset } : { kind: 'home' }));
+
+  useEffect(() => {
+    if (tourPreset && !viewParam) setPhase((ph) => (ph.kind === 'run' ? ph : { kind: 'run', preset: tourPreset }));
+  }, [tourPreset, viewParam]);
 
   useEffect(() => {
     if (viewParam && ws.diagnostics.some((d) => d.id === viewParam)) setPhase({ kind: 'result', recordId: viewParam });
-    else if (!viewParam) setPhase({ kind: 'home' });
-  }, [viewParam, ws.diagnostics]);
+    else if (!viewParam && !tourPreset) setPhase({ kind: 'home' });
+  }, [viewParam, ws.diagnostics, tourPreset]);
 
   if (phase.kind === 'run') {
     return <Runner preset={phase.preset} autoplayAvailable={ws.kind === 'demo'} onDone={(id) => navigate('diagnostics', { view: id })} onCancel={() => setPhase({ kind: 'home' })} />;
@@ -250,7 +257,7 @@ function Runner({ preset, autoplayAvailable, onDone, onCancel }: { preset: Diagn
           <div className="flex items-center justify-between text-xs mb-1.5">
             <span className="text-ink font-medium">{preset.title}</span>
             <span className="num text-muted">
-              {reflecting ? 'Reflection' : `Item ${state.asked.length} of up to ${state.maxQuestions}`}
+              {reflecting ? 'Reflection' : `Item ${Math.min(state.maxQuestions, state.asked.length + (answered ? 0 : 1))} of up to ${state.maxQuestions}`}
             </span>
           </div>
           <div className="h-1 rounded-full bg-raised overflow-hidden">

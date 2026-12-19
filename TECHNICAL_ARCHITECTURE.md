@@ -142,6 +142,6 @@ It stops at 10 items, with a minimum of 6 (breadth fill). Every item stores the 
 
 ## Known technical debt
 
-- The production JS bundle is about 1.37 MB (418 KB gzipped). Recharts and React Flow are not yet code-split per route.
+- Every page except the Overview loads on demand, and large libraries (React, Framer Motion, Recharts) are separate cacheable files. The first screen downloads about 310 KB gzipped of JavaScript (down from 418 KB), most of it Recharts; React Flow (~71 KB gzipped) loads only with the Knowledge Map. If a page file fails to load (offline, or a redeploy while the tab is open), the app reloads once and otherwise shows a Reload message instead of a blank screen.
 - There are no end-to-end browser tests. The UI was verified manually in a browser, including the full guided tour.
 - Analytics replays the evidence once per day for the selected range. That is fine for hundreds of answers but would need caching for years of data.

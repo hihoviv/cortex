@@ -7,7 +7,7 @@
 - **Free-text answers are not graded.** "Reasoning" items are multiple choice, and explanations are self-assessed with a checklist.
 - **No teacher or class view.** CORTEX is single-learner, single-device. Sync between devices is manual (JSON export/import).
 - **No end-to-end tests.** The UI was checked manually in the browser. The engines have 51 automated tests.
-- **Bundle not code-split** (about 418 KB gzipped).
+- **Charting library loads up front.** Pages load on demand, but the Overview's chart library (~140 KB gzipped) is part of the first load.
 - The history module is a deliberately small proof that the engines are subject-agnostic. It has no visualizations.
 - Learning-path reordering uses up/down buttons rather than drag-and-drop.
 
@@ -20,4 +20,4 @@
 5. **Teacher view (opt-in, local-first).** Aggregate misconception patterns across a class from student-shared exports, without a central server.
 6. **Optional AI assistance, off by default.** For example, drafting new distractor items for human review, or an explanation-feedback hint with clear consent and no student data sent without opt-in.
 7. **Accessibility audit** with screen-reader users, plus text alternatives describing each visualization's state.
-8. Route-level code splitting and Playwright end-to-end tests of the guided tour.
+8. Playwright end-to-end tests of the guided tour, and loading the chart library only when a chart scrolls into view.

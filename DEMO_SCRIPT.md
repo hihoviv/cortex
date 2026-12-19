@@ -10,7 +10,7 @@ The floating panel drives each step. Use **Next** to advance, or the chevron to 
 > "Most tools tell a student *that* they're wrong. CORTEX works out *why*. Meet Maya, a fictional 9th-grader who keeps failing triangle similarity."
 
 **0:10 — Step 1: Diagnostic (30 s)**
-Click **Start** on *Similarity readiness*, then **Auto-play Maya's answers**.
+The tour opens Maya's *Similarity readiness* check directly. Click **Auto-play Maya's answers**. (If you skip ahead without it, step 2 says honestly that the pattern hasn't repeated yet.)
 > "Watch the 'Why this question' line. She misses similarity, so CORTEX checks its prerequisites: dilations, then proportions. Her proportion answer matches a known misconception, so it asks a *second, different* item to tell a slip from a pattern."
 
 After the reflection, click **See results** and point at the root-cause chain: *Similarity → Dilations → Proportions*.

@@ -165,7 +165,7 @@ function Lesson({ concept: c }: { concept: Concept }) {
 
   return (
     <div>
-      <div className="flex items-center gap-1 mb-6 overflow-x-auto" role="tablist" aria-label="Lesson steps">
+      <div className="flex flex-wrap items-center gap-1 mb-6" role="tablist" aria-label="Lesson steps">
         {steps.map((s, i) => (
           <button key={s} role="tab" aria-selected={step === i} onClick={() => go(i)} className={clsx('flex items-center gap-2 h-8 px-3 rounded-md text-xs whitespace-nowrap transition', step === i ? 'bg-raised text-ink font-medium border border-line' : 'text-muted hover:text-ink')}>
             <span className={clsx('num w-4 h-4 rounded-full grid place-items-center text-[10px]', i < step ? 'bg-teal text-white' : step === i ? 'bg-accent text-white' : 'bg-raised border border-line')}>{i < step ? <Check size={10} /> : i + 1}</span>

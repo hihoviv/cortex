@@ -4,11 +4,14 @@ import '@xyflow/react/dist/style.css';
 import './index.css';
 import { App } from './App';
 import { CortexProvider } from './store/CortexProvider';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <CortexProvider>
-      <App />
-    </CortexProvider>
+    <ErrorBoundary>
+      <CortexProvider>
+        <App />
+      </CortexProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

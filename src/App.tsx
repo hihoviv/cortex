@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { CommandPalette } from './components/shell/CommandPalette';
 import { NAV } from './components/shell/nav';
 import { Sidebar } from './components/shell/Sidebar';
@@ -9,18 +9,21 @@ import { useCortex } from './store/CortexProvider';
 import { TourProvider } from './tour/TourProvider';
 import { Onboarding } from './pages/Onboarding';
 import { Overview } from './pages/Overview';
-import { KnowledgeMap } from './pages/KnowledgeMap';
-import { Diagnostics } from './pages/Diagnostics';
-import { LearningPathPage } from './pages/LearningPath';
-import { StudyStudio } from './pages/StudyStudio';
-import { PracticeArena } from './pages/PracticeArena';
-import { MisconceptionLab } from './pages/MisconceptionLab';
-import { Analytics } from './pages/Analytics';
-import { Library } from './pages/Library';
-import { SettingsPage } from './pages/Settings';
-import { Logo } from './components/shell/Logo';
 
-const PAGES: Record<RouteId, () => JSX.Element> = {
+// Pages other than Overview load on demand so the first screen downloads less.
+const KnowledgeMap = lazy(() => import('./pages/KnowledgeMap').then((m) => ({ default: m.KnowledgeMap })));
+const Diagnostics = lazy(() => import('./pages/Diagnostics').then((m) => ({ default: m.Diagnostics })));
+const LearningPathPage = lazy(() => import('./pages/LearningPath').then((m) => ({ default: m.LearningPathPage })));
+const StudyStudio = lazy(() => import('./pages/StudyStudio').then((m) => ({ default: m.StudyStudio })));
+const PracticeArena = lazy(() => import('./pages/PracticeArena').then((m) => ({ default: m.PracticeArena })));
+const MisconceptionLab = lazy(() => import('./pages/MisconceptionLab').then((m) => ({ default: m.MisconceptionLab })));
+const Analytics = lazy(() => import('./pages/Analytics').then((m) => ({ default: m.Analytics })));
+const Library = lazy(() => import('./pages/Library').then((m) => ({ default: m.Library })));
+const SettingsPage = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsPage })));
+import { Logo } from './components/shell/Logo';
+import { ErrorBoundary, clearChunkReloadGuard } from './components/ErrorBoundary';
+
+const PAGES: Record<RouteId, ComponentType> = {
   overview: Overview,
   map: KnowledgeMap,
   diagnostics: Diagnostics,
@@ -69,6 +72,14 @@ export function App() {
     return () => window.removeEventListener('keydown', on);
   }, []);
 
+  // A page loaded fine, so a later stale-file error may reload again.
+  useEffect(() => {
+    if (ready) {
+      const t = setTimeout(clearChunkReloadGuard, 3000);
+      return () => clearTimeout(t);
+    }
+  }, [ready, route.page]);
+
   // Scroll to top and move focus on page change (keyboard/screen reader friendly).
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
@@ -114,7 +125,11 @@ export function App() {
                 transition={{ duration: 0.16 }}
                 className="h-full"
               >
-                <Page />
+                <ErrorBoundary resetKey={route.page}>
+                  <Suspense fallback={<div className="p-8 text-sm text-muted">Loading…</div>}>
+                    <Page />
+                  </Suspense>
+                </ErrorBoundary>
               </motion.div>
             </AnimatePresence>
           </main>

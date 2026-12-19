@@ -77,6 +77,12 @@ body {
   .prose-cx ul { @apply list-disc pl-5 mb-3 space-y-1 text-sm text-muted leading-relaxed; }
   .tour-active .page-scroll { padding-bottom: 19rem; }
   .tour-active.tour-min .page-scroll { padding-bottom: 5rem; }
+  /* On wide screens, reserve a right-hand gutter for the expanded demo panel so it never
+     covers page controls, even on short pages that don't scroll. */
+  @media (min-width: 1280px) {
+    .tour-active:not(.tour-min) #main { padding-right: 23rem; }
+    .tour-active:not(.tour-min) .page-scroll { padding-bottom: 2rem; }
+  }
   .prose-cx b { @apply text-ink font-semibold; }
 }
 
