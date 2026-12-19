@@ -78,14 +78,14 @@ await evaluate(`[...document.querySelectorAll('[aria-label="Exit guided demo"]')
 await sleep(600);
 await shot('03-diagnostic-results');
 
-await go('#/overview');
-await shot('01-overview');
 await go('#/map?concept=geo-similarity&trace=1', 2500);
 await shot('02-knowledge-map');
 await go('#/lab?m=mc-additive-proportion');
 await shot('04-misconception-lab');
 await go('#/path?regenerate=1', 2000);
 await shot('05-learning-path');
+await go('#/overview');
+await shot('01-overview');
 await go('#/studio?concept=alg-proportions');
 await evaluate(`[...document.querySelectorAll('[role=tab]')].find(t => t.innerText.includes('Explore'))?.click()`);
 await sleep(1000);

@@ -39,10 +39,14 @@ function Home({ preselect, conceptId, misconceptionId }: { preselect: PracticeMo
   const { ws, derived } = useCortex();
   const [mode, setMode] = useState<PracticeMode>(preselect ?? 'targeted');
   const inScope = concepts.filter((c) => ws.profile.subjects.includes(c.subject));
-  const [cid, setCid] = useState<string>(conceptId ?? [...inScope].sort((a, b) => derived.mastery[a.id].p - derived.mastery[b.id].p)[0]?.id ?? concepts[0].id);
+  // Default to the weakest concept the student has actually worked on, so a
+  // never-touched topic isn't suggested ahead of real gaps.
+  const started = inScope.filter((c) => derived.mastery[c.id].evidenceCount > 0);
+  const weakest = [...(started.length ? started : inScope)].sort((a, b) => derived.mastery[a.id].p - derived.mastery[b.id].p)[0];
+  const [cid, setCid] = useState<string>(conceptId ?? weakest?.id ?? concepts[0].id);
   const openFindings = derived.findings.filter((f) => f.status !== 'resolved');
   const [mid, setMid] = useState<string | undefined>(misconceptionId ?? openFindings[0]?.misconceptionId);
-  const sessions = ws.sessions.filter((s) => s.kind === 'practice').slice(-5).reverse();
+  const sessions = ws.sessions.filter((s) => s.kind === 'practice').sort((a, b) => b.endedAt - a.endedAt).slice(0, 5);
 
   const start = () => navigate('practice', { mode, concept: mode === 'targeted' ? cid : undefined, m: mode === 'misconception' ? mid : undefined, run: uid('r') });
   const misconceptionDisabled = mode === 'misconception' && !mid;
