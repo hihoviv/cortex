@@ -269,7 +269,7 @@ function ConceptPanel({ id, onClose, onSelect }: { id: string; onClose: () => vo
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: 24, opacity: 0 }}
       transition={{ duration: 0.18 }}
-      className="w-[360px] max-w-[90vw] shrink-0 border-l border-line bg-surface overflow-y-auto max-md:absolute max-md:inset-y-0 max-md:right-0 max-md:z-20 max-md:shadow-pop"
+      className="w-[360px] max-w-[90vw] shrink-0 border-l border-line bg-surface overflow-y-auto page-scroll max-md:absolute max-md:inset-y-0 max-md:right-0 max-md:z-20 max-md:shadow-pop"
       aria-label={`${c.title} details`}
     >
       <div className="sticky top-0 bg-surface z-10 border-b border-line px-5 py-4">

@@ -317,7 +317,7 @@ function explainStatus(f: MisconceptionFinding): string {
     case 'single':
       return `Seen once out of ${f.opportunities} chances (${rate}%). That could easily be a slip, so CORTEX is watching for it rather than acting on it. It becomes “recurring” only if it shows up on another question.`;
     case 'recurring':
-      return `Seen on ${f.distinctQuestions} different questions, ${rate}% of the chances you had. That meets the threshold (≥ ${P.recurringMinQuestions} questions, ≥ ${Math.round(P.recurringMinRate * 100)}%) for a ${FINDING_LABEL.recurring.toLowerCase()} pattern, so it is prioritized in your learning path.`;
+      return `Seen on ${f.distinctQuestions} different questions, ${rate}% of the chances you had. That meets the threshold (≥ ${P.recurringMinQuestions} questions, ≥ ${Math.round(P.recurringMinRate * 100)}%) to count as ${FINDING_LABEL.recurring.toLowerCase()}, so it is prioritized in your learning path.`;
     case 'resolving':
       return `You’ve answered ${f.correctSinceLast} opportunity item${f.correctSinceLast === 1 ? '' : 's'} correctly since it last appeared. ${P.resolveStreak} correct in a row marks it resolved.`;
     case 'resolved':

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { navigate, type RouteId } from '../lib/router';
 import { useCortex } from '../store/CortexProvider';
@@ -104,6 +104,11 @@ export function TourProvider({ children }: { children: ReactNode }) {
     }
   }, [step, snapshot, ws.id, derived.mastery]);
 
+  // Reserve scroll space under page content so the floating panel never hides actions.
+  useEffect(() => {
+    document.documentElement.classList.toggle('tour-active', step >= 0);
+  }, [step]);
+
   const value = useMemo(() => ({ active: step >= 0, step, start, go, exit, snapshot }), [step, start, go, exit, snapshot]);
 
   return (
@@ -122,7 +127,11 @@ export function useTour(): TourCtx {
 
 function TourPanel() {
   const { active, step, go, exit } = useTour();
+  const [min, setMin] = useState(false);
   const s = TOUR_STEPS[step];
+  useEffect(() => {
+    document.documentElement.classList.toggle('tour-min', min);
+  }, [min]);
   return (
     <AnimatePresence>
       {active && s && (
@@ -145,10 +154,27 @@ function TourPanel() {
                 <button key={i} onClick={() => go(i)} aria-label={`Go to step ${i + 1}`} className={`h-1 flex-1 rounded-full ${i <= step ? 'bg-accent' : 'bg-raised'}`} />
               ))}
             </div>
+            <button onClick={() => setMin((m) => !m)} className="btn-ghost btn-sm !px-1.5" aria-label={min ? 'Expand guided demo panel' : 'Minimize guided demo panel'} aria-expanded={!min}>
+              {min ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
             <button onClick={exit} className="btn-ghost btn-sm !px-1.5" aria-label="Exit guided demo">
               <X size={14} />
             </button>
           </div>
+          {min ? (
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5">
+              <span className="text-xs text-muted truncate">{s.title}</span>
+              {step < TOUR_STEPS.length - 1 ? (
+                <button className="btn-primary btn-sm shrink-0" onClick={() => go(step + 1)}>
+                  Next <ArrowRight size={13} />
+                </button>
+              ) : (
+                <button className="btn-primary btn-sm shrink-0" onClick={exit}>
+                  Finish
+                </button>
+              )}
+            </div>
+          ) : (
           <motion.div key={step} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-4">
             <h3 className="text-sm font-semibold">{s.title}</h3>
             <p className="text-xs text-muted leading-relaxed mt-1.5">{s.body}</p>
@@ -168,6 +194,7 @@ function TourPanel() {
               )}
             </div>
           </motion.div>
+          )}
         </motion.aside>
       )}
     </AnimatePresence>

@@ -104,7 +104,7 @@ export function App() {
               <span className="text-amber/80">Maya Chen is a fictional student; all activity shown is scripted example data.</span>
             </div>
           )}
-          <main id="main" ref={mainRef} className="flex-1 overflow-y-auto" tabIndex={-1}>
+          <main id="main" ref={mainRef} className={`flex-1 overflow-y-auto ${route.page === 'map' || route.page === 'studio' ? '' : 'page-scroll'}`} tabIndex={-1}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={route.page + ws.id}
