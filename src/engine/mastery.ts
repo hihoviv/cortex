@@ -6,8 +6,8 @@ import type { Evidence, MasteryRecord, MasteryStatus } from '../types';
  * Each concept keeps a Beta(α, β) belief about the student's probability of
  * answering a typical item on it correctly.
  *
- *  • Prior: α₀ = 2·prior, β₀ = 2·(1 − prior). The prior comes from the
- *    student's self-reported familiarity, and is worth only two answers.
+ *  • Prior: α₀ = 1.5·prior, β₀ = 1.5·(1 − prior). The prior comes from the
+ *    student's self-reported familiarity, and is worth about 1.5 answers.
  *  • Each answer adds a *weight* to α (correct) or β (incorrect). The weight
  *    depends on item difficulty, hints used, confidence, and the activity type.
  *  • Before each new answer, older evidence is decayed by RECENCY so recent
@@ -19,9 +19,9 @@ import type { Evidence, MasteryRecord, MasteryStatus } from '../types';
  *    time passes; successful spaced reviews increase stability.
  */
 export const MASTERY_PARAMS = {
-  priorStrength: 2,
+  priorStrength: 1.5,
   familiarityPrior: [0.2, 0.35, 0.5] as const,
-  recency: 0.9,
+  recency: 0.92,
   correctWeightByDifficulty: { 1: 0.7, 2: 1.0, 3: 1.3 } as Record<number, number>,
   wrongWeightByDifficulty: { 1: 1.3, 2: 1.0, 3: 0.7 } as Record<number, number>,
   hintPenalty: 0.3,

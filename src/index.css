@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --raised: 240 242 246;
+  --line: 222 226 233;
+  --ink: 17 21 29;
+  --muted: 86 95 114;
+  --faint: 140 148 165;
+  --accent: 46 94 230;
+  --indigo: 88 86 214;
+  --teal: 13 148 128;
+  --amber: 191 120 10;
+  --rose: 214 58 74;
+  --violet: 139 92 246;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 12 14 19;
+  --surface: 19 22 29;
+  --raised: 26 30 39;
+  --line: 38 43 54;
+  --ink: 231 234 240;
+  --muted: 150 158 176;
+  --faint: 104 112 130;
+  --accent: 96 140 255;
+  --indigo: 129 140 248;
+  --teal: 45 212 191;
+  --amber: 245 183 79;
+  --rose: 248 113 113;
+  --violet: 167 139 250;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  text-rendering: optimizeLegibility;
+}
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-xl; }
+  .card-pad { @apply p-5; }
+  .label { @apply text-2xs uppercase tracking-[0.08em] text-faint font-medium; }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 h-9 text-sm font-medium transition-colors
+      disabled:opacity-40 disabled:pointer-events-none select-none whitespace-nowrap;
+  }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent/90; }
+  .btn-secondary { @apply btn bg-raised text-ink border border-line hover:border-faint/50; }
+  .btn-ghost { @apply btn text-muted hover:text-ink hover:bg-raised; }
+  .btn-sm { @apply h-7 px-2.5 text-xs rounded-md; }
+  .input {
+    @apply w-full h-9 rounded-lg bg-raised border border-line px-3 text-sm text-ink placeholder:text-faint
+      focus:outline-none focus:border-accent/70 focus:ring-2 focus:ring-accent/20 transition;
+  }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2 h-6 text-2xs font-medium text-muted; }
+  .prose-cx p { @apply text-sm leading-relaxed text-muted mb-3; }
+  .prose-cx p:last-child { @apply mb-0; }
+  .prose-cx h4 { @apply text-xs font-semibold uppercase tracking-wide text-ink mt-5 mb-1.5; }
+  .prose-cx h4:first-child { @apply mt-0; }
+  .prose-cx ul { @apply list-disc pl-5 mb-3 space-y-1 text-sm text-muted leading-relaxed; }
+  .prose-cx b { @apply text-ink font-semibold; }
+}
+
+/* React Flow theming */
+.react-flow { --xy-background-color: transparent; }
+.react-flow__attribution { background: transparent !important; opacity: 0.5; }
+.react-flow__attribution a { color: rgb(var(--faint)) !important; }
+.react-flow__controls { @apply shadow-none border border-line rounded-lg overflow-hidden; }
+.react-flow__controls-button { background: rgb(var(--surface)) !important; border-bottom: 1px solid rgb(var(--line)) !important; fill: rgb(var(--muted)) !important; color: rgb(var(--muted)) !important; }
+.react-flow__controls-button:hover { background: rgb(var(--raised)) !important; }
+.react-flow__minimap { background: rgb(var(--surface)) !important; border: 1px solid rgb(var(--line)); border-radius: 10px; }
+.react-flow__edge-path { stroke: rgb(var(--line)); }
+.react-flow__handle { opacity: 0; }
