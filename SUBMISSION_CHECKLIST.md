@@ -19,7 +19,7 @@
 ## Recommended
 
 - [ ] **Screenshots:** upload images from `docs/screenshots/` to the Devpost gallery (01, 02, 03, 04 and 06 tell the story best).
-- [ ] **GitHub repository** (public):
+- [x] **GitHub repository** (public): https://github.com/hihoviv/cortex. Created and pushed with commit emails set to GitHub's private no-reply address. Steps kept below for reference.
   - [ ] Create an empty repository on GitHub (no README, so it doesn't conflict).
   - [ ] Check which email your commits will show publicly: `git log --format='%an <%ae>' | sort -u`. To keep your personal email private, turn on *Settings → Emails → Keep my email address private* on GitHub, and set `git config user.email` to the `@users.noreply.github.com` address it gives you **before** pushing. Already-made commits keep their old email unless rewritten.
   - [ ] `git remote add origin <url>` → `git push -u origin main`.

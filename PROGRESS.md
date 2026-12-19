@@ -4,7 +4,7 @@ This file lets development resume after an interruption. Newest entries first.
 
 ## Current state (2026-12-19)
 
-**Status: feature-complete and ready for the author's review.** All core systems are built, tested and checked in the browser. Nothing has been pushed, deployed or submitted.
+**Status: feature-complete and ready for the author's review.** All core systems are built, tested and checked in the browser. Public repository: https://github.com/hihoviv/cortex. Not yet deployed or submitted.
 
 | Area | State |
 |---|---|
@@ -34,7 +34,7 @@ Then read ROADMAP.md (“Unfinished / known limitations”) for what's left.
 ## Waiting on the author (not code)
 
 - Fill in the ✍️ **YOUR WORDS** sections of HACKATHON_SUBMISSION.md.
-- Decide on the license (MIT is included as a default) and whether to make the GitHub repo public.
+- Decide on the license (MIT is included as a default).
 - Optionally: deploy a prototype link (DEPLOYMENT.md) and record the video (DEMO_SCRIPT.md).
 - Submit on Devpost before **Dec 28, 11:45 PM Central / Dec 29, 12:45 AM Eastern** (SUBMISSION_CHECKLIST.md).
 
