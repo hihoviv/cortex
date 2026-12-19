@@ -76,8 +76,8 @@ export function StudyStudio() {
               <div className="label">Study Studio</div>
               <h1 className="text-xl font-semibold tracking-tight mt-1">{conceptById[conceptId].title}</h1>
             </div>
-            <div className="flex items-center gap-3">
-              <select className="input !h-8 !w-auto md:hidden" value={conceptId} onChange={(e) => navigate('studio', { concept: e.target.value })} aria-label="Choose concept">
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
+              <select className="input !h-8 !w-auto max-w-full md:hidden" value={conceptId} onChange={(e) => navigate('studio', { concept: e.target.value })} aria-label="Choose concept">
                 {concepts.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.title}

@@ -75,6 +75,8 @@ body {
   .prose-cx h4 { @apply text-xs font-semibold uppercase tracking-wide text-ink mt-5 mb-1.5; }
   .prose-cx h4:first-child { @apply mt-0; }
   .prose-cx ul { @apply list-disc pl-5 mb-3 space-y-1 text-sm text-muted leading-relaxed; }
+  /* Grid columns may shrink below their content (charts, long labels) instead of overflowing on phones. */
+  .grid > * { min-width: 0; }
   .tour-active .page-scroll { padding-bottom: 19rem; }
   .tour-active.tour-min .page-scroll { padding-bottom: 5rem; }
   /* On wide screens, reserve a right-hand gutter for the expanded demo panel so it never

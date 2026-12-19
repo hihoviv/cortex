@@ -249,11 +249,11 @@ function Runner({ preset, autoplayAvailable, onDone, onCancel }: { preset: Diagn
 
   return (
     <div className="max-w-3xl mx-auto p-6 lg:p-8">
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex flex-wrap items-center gap-3 mb-6">
         <button className="btn-ghost btn-sm" onClick={onCancel}>
           <ArrowLeft size={14} /> Exit
         </button>
-        <div className="flex-1">
+        <div className="flex-1 min-w-[10rem]">
           <div className="flex items-center justify-between text-xs mb-1.5">
             <span className="text-ink font-medium">{preset.title}</span>
             <span className="num text-muted">

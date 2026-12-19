@@ -133,6 +133,7 @@ export function SettingsPage() {
           <input
             ref={fileRef}
             type="file"
+            aria-label="Import workspace JSON file"
             accept="application/json,.json"
             className="hidden"
             onChange={(e) => {

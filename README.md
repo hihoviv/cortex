@@ -6,6 +6,14 @@ It is a complete, local-first web app. There is no account, no server and no AI 
 
 > Built for ConstructEd 2026. The demo student, **Maya Chen**, is fictional, and all of her activity is scripted example data.
 
+![Diagnostic results tracing a root cause from Triangle Similarity down to Ratios & Proportions](docs/screenshots/03-diagnostic-results.png)
+
+## The problem
+
+Practice tools usually report *that* an answer is wrong, not *why*. A student failing triangle similarity may actually be scaling ratios by adding instead of multiplying, a misconception two prerequisite levels down. Re-drilling similarity won't fix that. CORTEX runs one loop: **diagnose → explain the misconception → find the missing prerequisite → plan → learn → re-measure**.
+
+**Who it's for:** middle- and high-school students. The demo covers Algebra Foundations and Geometry. A small World History module shows that the engine isn't tied to math.
+
 ## Quick start
 
 Requires Node 18+ (developed on Node 24).
@@ -25,6 +33,7 @@ At the first screen, choose **"Skip — explore the demo"**. Then press **Guided
 | `npm test` | 51 unit and integration tests (Vitest) |
 | `npm run evaluate` | Synthetic evaluation; prints a markdown results table |
 | `npm run typecheck` | TypeScript only |
+| `npm run screenshots` | Regenerate `docs/screenshots/` (needs Chrome and `npm run preview` running) |
 
 ## What's inside
 
@@ -41,6 +50,11 @@ At the first screen, choose **"Skip — explore the demo"**. Then press **Guided
 | **Curriculum Library** | All content, the visualization gallery and the extension schema |
 | **Settings** | Profile, theme, reduced motion, export/import/reset, and "How mastery works" |
 
+| | |
+|---|---|
+| ![Knowledge map](docs/screenshots/02-knowledge-map.png) | ![Misconception Lab](docs/screenshots/04-misconception-lab.png) |
+| ![Learning path](docs/screenshots/05-learning-path.png) | ![Lesson visualization](docs/screenshots/06-lesson-visualization.png) |
+
 Content: 3 subjects (Geometry, Algebra Foundations, and a small Modern World History module), 29 concepts, 97 questions, 22 misconceptions and 8 interactive math visualizations.
 
 ## Data and privacy
@@ -52,22 +66,20 @@ Content: 3 subjects (Geometry, Algebra Foundations, and a small Modern World His
 
 ## Deploying (static hosting)
 
-The build is a static site with relative asset paths (`base: './'`) and hash routing, so it works from any static host or subfolder with no server rewrites. **Nothing has been deployed.** These steps are for you to run if you choose to.
-
-- **Vercel:** import the repo. Framework preset: Vite. Build command `npm run build`. Output directory `dist`.
-- **Netlify:** build command `npm run build`. Publish directory `dist`. Or drag the `dist/` folder onto the Netlify dashboard.
-- **GitHub Pages:** run `npm run build` and publish `dist/` (for example with `actions/deploy-pages`, or by pushing `dist/` to a `gh-pages` branch). Hash routing means no 404 fallback is needed.
-
-No environment variables or secrets are used.
+The build is a static site (relative paths, hash routing) that works on any free static host: Netlify, Vercel or GitHub Pages. No environment variables or secrets are used. **Nothing has been deployed.** Step-by-step instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Documentation
 
-- [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md): the pitch, the problem, and what makes it different
+- [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md): the Devpost write-up draft, in Devpost's sections
+- [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md): deadline, eligibility, and what to submit
+- [DEPLOYMENT.md](DEPLOYMENT.md): how to publish a free prototype link
 - [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md): engines, data model, state, testing
 - [EVALUATION.md](EVALUATION.md): synthetic evaluation method, results and limitations
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a timed 2-minute demo
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a captioned screen-recording script (no face or live presentation needed)
 - [ROADMAP.md](ROADMAP.md): what's next, and what is unfinished
 - [AI_DISCLOSURE.md](AI_DISCLOSURE.md): how AI was used to build this
+- [PROGRESS.md](PROGRESS.md): development log and how to resume
+- [LICENSE](LICENSE): MIT
 
 ## Honest limitations
 

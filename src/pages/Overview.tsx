@@ -121,7 +121,7 @@ export function Overview() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         <StatCard label="Mastered" value={`${counts.mastered ?? 0}`} sub={`of ${inScope.length} concepts`} icon={<CheckCircle2 size={14} className="text-teal" />} />
-        <StatCard label="Active patterns" value={`${open.filter((f) => f.status === 'recurring').length}`} sub={`${open.filter((f) => f.status === 'single').length} possible slips being watched`} icon={<AlertTriangle size={14} className="text-rose" />} />
+        <StatCard label="Active patterns" value={`${open.filter((f) => f.status === 'recurring').length}`} sub={(() => { const n = open.filter((f) => f.status === 'single').length; return n === 1 ? '1 possible slip being watched' : `${n} possible slips being watched`; })()} icon={<AlertTriangle size={14} className="text-rose" />} />
         <StatCard label="Due for review" value={`${review.length}`} sub={review[0] ? review.map((c) => c.title).slice(0, 2).join(', ') : 'Nothing has faded'} icon={<CalendarClock size={14} className="text-amber" />} />
         <StatCard label="This week" value={`${weekMin} min`} sub={days ? `${days}-day activity streak` : 'No activity streak yet'} icon={<Flame size={14} className="text-accent" />} />
       </div>
